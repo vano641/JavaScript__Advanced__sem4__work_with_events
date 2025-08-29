@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Задача 1
+    1) В html создать checkbox и текст рядом с ним "Согласен с условиями"
+    2) Добавить кнопку отправить
+    3) При клике на кнопку отправить, нужно проверять выбран ли активным элемент checkbox
+    4) Если элемент не выбран, добавить текст под checkbox "Необходимо согласиться с условиями"-->
+    
+    <div class="content">
+        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ipsam, et! Nesciunt voluptatem explicabo culpa magnam velit, natus exercitationem fugit cum, voluptatum tenetur ea quod eum facere magni amet reiciendis nostrum.</p>
+        <div class="content__agree">
+            <input type="checkbox" class='check' id="check">
+            <label for="check">Согласен с условиями</label>
+        </div>
+        <button class="button">Отправить</button>;
+    </div>
+
+    <script>
+        const boxAgree = document.querySelector('.content__agree');
+        const checkEl = boxAgree.querySelector('.check');
+        const buttonEl = document.querySelector('.button');
+
+        const h2El = document.createElement('h2');
+        h2El.textContent = 'Нужно выставить согласие';
+
+        buttonEl.addEventListener('click', ev => {
+            if (!checkEl.checked) {
+                boxAgree.appendChild(h2El);
+            } else {
+                boxAgree.removeChild(h2El);
+            }
+        })
+    </script>
+</body>
+</html>
