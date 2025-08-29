@@ -6,36 +6,41 @@
     <title>Document</title>
 </head>
 <body>
-    <!-- Задача 1
-    1) В html создать checkbox и текст рядом с ним "Согласен с условиями"
-    2) Добавить кнопку отправить
-    3) При клике на кнопку отправить, нужно проверять выбран ли активным элемент checkbox
-    4) Если элемент не выбран, добавить текст под checkbox "Необходимо согласиться с условиями"-->
-    
-    <div class="content">
-        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ipsam, et! Nesciunt voluptatem explicabo culpa magnam velit, natus exercitationem fugit cum, voluptatum tenetur ea quod eum facere magni amet reiciendis nostrum.</p>
-        <div class="content__agree">
-            <input type="checkbox" class='check' id="check">
-            <label for="check">Согласен с условиями</label>
-        </div>
-        <button class="button">Отправить</button>;
+    <!-- Задача 2
+    1) В html создать 2 элемента радио кнопки (input type="radio") и 
+    текст "Чай", "Кофе" соответственно
+    2) Кнопка отправить
+    3) Если выбран чай, необходимо вывести сообщение "Чай закончился"
+    4) Если выбран кофе, необходимо вывести сообщение "Кофе закончился"-->
+
+    <div class="content__choice-of-drinks">
+        <input type="radio" class="radio" name="beverages" id="tea">
+        <label for="tea">Чай</label>
+
+        <input type="radio" class="radio" name="beverages" id="coffee">
+        <label for="coffee">Кофе</label>
     </div>
+    <button class="button">Отправить</button>
 
     <script>
-        const boxAgree = document.querySelector('.content__agree');
-        const checkEl = boxAgree.querySelector('.check');
+        const choiceBox = document.querySelector('.content__choice-of-drinks');
         const buttonEl = document.querySelector('.button');
+        const radioButtons = document.querySelectorAll('.radio');
 
         const h2El = document.createElement('h2');
-        h2El.textContent = 'Нужно выставить согласие';
+        h2El.textContent = 'Нужно выбрать напиток';
 
         buttonEl.addEventListener('click', ev => {
-            if (!checkEl.checked) {
-                boxAgree.appendChild(h2El);
-            } else {
-                boxAgree.removeChild(h2El);
-            }
+            radioButtons.forEach(element => {
+                if (element.checked) {
+                    h2El.textContent = `${element.nextElementSibling.textContent} закончился`;
+                    choiceBox.appendChild(h2El);
+                } else {
+                    choiceBox.appendChild(h2El);
+                }
+            })
         })
+
     </script>
 </body>
 </html>
